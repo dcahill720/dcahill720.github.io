@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Virginia Tech case study on nozzle design, experimental iteration, high-speed schlieren imaging, and three-dimensional CFD.">
+  <title>Prediction and Schlieren Assessment of Internal Normal Shocks in Small Air Nozzles | Daniel Cahill</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">Daniel Cahill</a>
+    <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../projects/" aria-current="location">Projects</a>
+      <a href="../../resume/">Résumé</a>
+      <a href="../../about/">About &amp; Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap case-study">
+  <header class="page-heading case-heading">
+    <a class="text-link back-link" href="../">Engineering Projects</a>
+    <p class="kicker">Virginia Tech · Master’s project</p>
+    <h1>Prediction and Schlieren Assessment of Internal Normal Shocks in Small Air Nozzles</h1>
+    <p class="lead">I designed and built two converging–diverging air nozzles, then compared quasi-one-dimensional predictions, three-dimensional CFD, and high-speed schlieren to assess whether a compact experiment could show an internal normal shock.</p>
+  </header>
+  <dl class="project-facts">
+    <div><dt>Design and fabrication</dt><dd>SolidWorks, 3D printing, acrylic windows</dd></div>
+    <div><dt>Experiment</dt><dd>Schlieren imaging at 1,000 frames/s</dd></div>
+    <div><dt>Analysis</dt><dd>3D ANSYS Fluent, Python, MATLAB</dd></div>
+  </dl>
+  <div class="case-layout">
+    <nav class="contents" aria-label="Case study sections">
+      <a href="#design">Design and iteration</a>
+      <a href="#results">Observations and results</a>
+      <a href="#limits">Limitations and follow-up</a>
+    </nav>
+    <div class="case-content">
+      <section id="design">
+        <h2>Design and iteration</h2>
+        <p>The project began with a question about a classroom demonstration. Could a small air nozzle make internal shock features visible? I modeled two passages with a common nominal throat area. Model 1 used a longer polynomial expansion. Model 2 used a shorter contour derived from a planar minimum-length method-of-characteristics reference in MATLAB, with an ideal exit target of Mach 1.8.</p>
+        <p>I 3D-printed the nozzle bodies and fitted them with acrylic side windows. An early larger-throat prototype demanded more airflow and yielded indistinct images. I moved to smaller passages and a rail-mounted optical setup that took up less space and made alignment easier. A gauge near the nozzle recorded the approximate upstream supply pressure during each run.</p>
+        <figure class="framed geometry">
+          <a href="../../assets/nozzles/nozzle-designs.webp">
+            <img src="../../assets/nozzles/nozzle-designs.webp" width="1350" height="1478" loading="lazy" alt="Dimensioned SolidWorks passage drawings above photos of the red Model 1 and white Model 2 printed nozzles with acrylic side windows">
+          </a>
+          <figcaption>Internal-passage drawings and photos of the printed models. Open the figure for a larger view.</figcaption>
+        </figure>
+      </section>
+      <section id="results">
+        <h2>Observations and results</h2>
+        <p>At approximately 10 psi on the upstream tee gauge, schlieren of Model 2 showed a curved band with inclined legs and a nearly transverse central segment. At 10 psi CFD inlet total gauge pressure, the centerline Mach number fell from approximately 1.66 to 0.88 as static gauge pressure rose from about −64 to −11 kPa. The nearly transverse compression in the Mach contour resembled the central segment of the schlieren band.</p>
+        <div class="evidence">
+          <figure class="framed">
+            <img src="../../assets/nozzles/schlieren-frame.webp" width="1054" height="289" loading="lazy" alt="Annotated schlieren frame with an arrow pointing to the central band beside the marked expansion origin">
+            <figcaption><strong>Experiment</strong><br>Model 2 at approximately 10 psi upstream tee gauge pressure.</figcaption>
+          </figure>
+          <figure class="framed">
+            <a href="../../assets/nozzles/mach-contour.webp">
+              <img src="../../assets/nozzles/mach-contour.webp" width="1056" height="383" loading="lazy" alt="Model 2 midplane Mach contour with the color scale and a compact compression region near the throat-side expansion">
+            </a>
+            <figcaption><strong>Simulation</strong><br>Model 2 at 10 psi CFD inlet total gauge pressure.</figcaption>
+          </figure>
+        </div>
+        <p>The selected schlieren band lay approximately 1–2.5 mm downstream of the expansion origin. The CFD compression spanned approximately 2.1–4.4 mm downstream of the same reference, with overlap near the ends of the ranges.</p>
+        <figure class="clip">
+          <video controls playsinline preload="none" width="512" height="512" poster="../../assets/nozzles/schlieren-poster.webp" aria-label="Slow-motion Model 2 schlieren footage at approximately 10 psi">
+            <source src="../../assets/nozzles/schlieren-model-2.mp4" type="video/mp4">
+            <a href="../../assets/nozzles/schlieren-model-2.mp4">Open the schlieren clip</a>
+          </video>
+          <figcaption><strong>High-speed schlieren footage</strong><br>Model 2 at approximately 10 psi upstream tee gauge pressure. Recorded at 1,000 frames/s and exported at 50 frames/s.</figcaption>
+        </figure>
+        <p>In a separate 15 psi calculation, I remeshed Model 2 and moved the outlet boundary to the physical nozzle exit. Mass imbalance fell from 2.36% to 0.240%, and the centerline flow remained supersonic through the test section. The computed compression shifted with the revised mesh and downstream domain.</p>
+      </section>
+      <section id="limits">
+        <h2>Limitations and follow-up</h2>
+        <p>The comparison is qualitative. The experiment’s upstream gauge and Fluent’s prescribed inlet total pressure describe different conditions. Schlieren records density gradients integrated along the camera’s line of sight. The images therefore cannot establish a local Mach number or pressure jump. The original 10 psi CFD run had a 4.63% mass imbalance. Residuals and grid sensitivity also limit confidence in exact shock positions.</p>
+        <p>I used a quasi-one-dimensional Python model as a benchmark for candidate shocks in the constant-area section. Its search starts at the end of the expansion, which limits its ability to explain the multidimensional compression near that junction. I also assessed a portable classroom setup. The report identified short, receiver-supported runs as a possibility subject to supply and alignment tests.</p>
+        <p class="report-credit">Based on my Virginia Tech report, <cite>Prediction and Schlieren Assessment of Internal Normal Shocks in Small Air Nozzles</cite>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Daniel Cahill</span>
+    <a href="../../about/#contact">Contact</a>
+  </div>
+</footer>
+</body>
+</html>

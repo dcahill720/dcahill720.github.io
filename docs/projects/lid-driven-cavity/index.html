@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Virginia Tech CFD project comparing a Python solver and ANSYS Fluent for lid-driven cavity flow.">
+  <title>Lid-Driven Cavity CFD | Daniel Cahill</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">Daniel Cahill</a>
+    <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../projects/" aria-current="location">Projects</a>
+      <a href="../../resume/">Résumé</a>
+      <a href="../../about/">About &amp; Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap case-study">
+  <header class="page-heading case-heading">
+    <a class="text-link back-link" href="../">Engineering Projects</a>
+    <p class="kicker">Virginia Tech · Computational fluid dynamics</p>
+    <h1>Lid-Driven Cavity CFD</h1>
+    <p class="lead">In a two-person course project, I ran all Python and ANSYS Fluent cases for flow in a square cavity driven by a moving lid. We used AI assistance when developing the Python code.</p>
+  </header>
+  <dl class="project-facts">
+    <div><dt>Tools</dt><dd>Python and ANSYS Fluent</dd></div>
+    <div><dt>Solver methods</dt><dd>Point Jacobi and symmetric Gauss–Seidel</dd></div>
+    <div><dt>Verification</dt><dd>Manufactured solution and grid refinement</dd></div>
+  </dl>
+  <div class="case-layout">
+    <nav class="contents" aria-label="Case study sections">
+      <a href="#results">Verification and comparison</a>
+    </nav>
+    <div class="case-content">
+      <section id="results">
+        <h2>Verification and comparison</h2>
+        <p>The manufactured-solution tests gave convergence rates near second order for both methods. In the cavity at Reynolds number 100, Richardson extrapolation gave lower observed orders of about 1.49 for point Jacobi and 1.22 for symmetric Gauss–Seidel.</p>
+        <figure class="framed">
+          <a href="../../assets/lid-driven-cavity/streamlines.webp">
+            <img src="../../assets/lid-driven-cavity/streamlines.webp" width="822" height="364" loading="lazy" alt="Side-by-side Fluent and Python velocity plots with a main recirculation vortex in each cavity">
+          </a>
+          <figcaption>ANSYS Fluent (left) and the Python symmetric Gauss–Seidel solution (right), with streamlines over horizontal velocity at Reynolds number 100 on 81 × 81 grids.</figcaption>
+        </figure>
+        <p>Both solutions captured the main recirculation. A comparison with published centerline velocity profiles at Reynolds number 1,000 showed a similar overall trend, with differences in velocity magnitude.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Daniel Cahill</span>
+    <a href="../../about/#contact">Contact</a>
+  </div>
+</footer>
+</body>
+</html>
