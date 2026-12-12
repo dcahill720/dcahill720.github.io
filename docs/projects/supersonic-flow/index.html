@@ -37,6 +37,7 @@
       <a href="#design">Design and iteration</a>
       <a href="#results">Observations and results</a>
       <a href="#limits">Limitations and follow-up</a>
+      <a href="#report">Master’s report</a>
     </nav>
     <div class="case-content">
       <section id="design">
@@ -67,11 +68,15 @@
         </div>
         <p>The selected schlieren band lay approximately 1–2.5 mm downstream of the expansion origin. The CFD compression spanned approximately 2.1–4.4 mm downstream of the same reference, with overlap near the ends of the ranges.</p>
         <figure class="clip">
-          <video controls playsinline preload="none" width="512" height="512" poster="../../assets/nozzles/schlieren-poster.webp" aria-label="Slow-motion Model 2 schlieren footage at approximately 10 psi">
-            <source src="../../assets/nozzles/schlieren-model-2.mp4" type="video/mp4">
-            <a href="../../assets/nozzles/schlieren-model-2.mp4">Open the schlieren clip</a>
+          <video controls playsinline preload="metadata" width="512" height="512" poster="../../assets/nozzles/schlieren-poster.webp" aria-label="Slow-motion Model 2 schlieren footage at approximately 10 psi">
+            <source src="../../assets/nozzles/schlieren-model-2.mp4?v=2" type="video/mp4">
           </video>
-          <figcaption><strong>High-speed schlieren footage</strong><br>Model 2 at approximately 10 psi upstream tee gauge pressure. Recorded at 1,000 frames/s and exported at 50 frames/s.</figcaption>
+          <figcaption>
+            <strong>High-speed schlieren footage</strong><br>
+            Model 2 at approximately 10 psi upstream tee gauge pressure. Recorded at 1,000 frames/s and exported at 50 frames/s.<br>
+            <a class="text-link" href="../../assets/nozzles/schlieren-model-2.mp4?v=2">Open video</a> ·
+            <a class="text-link" href="../../assets/nozzles/schlieren-model-2.mp4?v=2" download>Download MP4</a>
+          </figcaption>
         </figure>
         <p>In a separate 15 psi calculation, I remeshed Model 2 and moved the outlet boundary to the physical nozzle exit. Mass imbalance fell from 2.36% to 0.240%, and the centerline flow remained supersonic through the test section. The computed compression shifted with the revised mesh and downstream domain.</p>
       </section>
@@ -79,7 +84,11 @@
         <h2>Limitations and follow-up</h2>
         <p>The comparison is qualitative. The experiment’s upstream gauge and Fluent’s prescribed inlet total pressure describe different conditions. Schlieren records density gradients integrated along the camera’s line of sight. The images therefore cannot establish a local Mach number or pressure jump. The original 10 psi CFD run had a 4.63% mass imbalance. Residuals and grid sensitivity also limit confidence in exact shock positions.</p>
         <p>I used a quasi-one-dimensional Python model as a benchmark for candidate shocks in the constant-area section. Its search starts at the end of the expansion, which limits its ability to explain the multidimensional compression near that junction. I also assessed a portable classroom setup. The report identified short, receiver-supported runs as a possibility subject to supply and alignment tests.</p>
-        <p class="report-credit">Based on my Virginia Tech report, <cite>Prediction and Schlieren Assessment of Internal Normal Shocks in Small Air Nozzles</cite>.</p>
+      </section>
+      <section id="report">
+        <h2>Master’s report</h2>
+        <p><cite>Prediction and Schlieren Assessment of Internal Normal Shocks in Small Air Nozzles</cite> documents the nozzle geometry, schlieren setup, test conditions, and full CFD and experimental results.</p>
+        <a class="button" href="../../assets/nozzles/cahill-masters-nozzle-report.pdf" download>Download full report (PDF, 11 MB)</a>
       </section>
     </div>
   </div>

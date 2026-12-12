@@ -25,7 +25,7 @@
     <a class="text-link back-link" href="../">Engineering Projects</a>
     <p class="kicker">Virginia Tech · Computational fluid dynamics</p>
     <h1>Lid-Driven Cavity CFD</h1>
-    <p class="lead">In a two-person course project, I ran all Python and ANSYS Fluent cases for flow in a square cavity driven by a moving lid. We used AI assistance when developing the Python code.</p>
+    <p class="lead">I used Python and ANSYS Fluent to simulate how a moving wall drives circulation inside a closed cavity, then compared how the solutions changed with grid size and Reynolds number.</p>
   </header>
   <dl class="project-facts">
     <div><dt>Tools</dt><dd>Python and ANSYS Fluent</dd></div>
@@ -34,9 +34,19 @@
   </dl>
   <div class="case-layout">
     <nav class="contents" aria-label="Case study sections">
+      <a href="#setup">Problem and setup</a>
+      <a href="#approach">Solver development</a>
       <a href="#results">Verification and comparison</a>
     </nav>
     <div class="case-content">
+      <section id="setup">
+        <h2>Problem and setup</h2>
+        <p>A lid-driven cavity is a standard CFD benchmark. In our model, the top wall of a 50 mm square cavity moved to the right at 1 m/s while the other three walls stayed fixed. The lid dragged the fluid along the top, driving a clockwise recirculation through the cavity. The simple geometry gave us a way to compare solver behavior across grids and flow conditions.</p>
+      </section>
+      <section id="approach">
+        <h2>Solver development</h2>
+        <p>My teammate and I extended a course-provided Python template to solve for pressure and velocity. We implemented wall boundary conditions, time stepping, and convergence checks, then compared point Jacobi and symmetric Gauss–Seidel iterations. We used AI assistance while developing the code. I ran all of the Python and ANSYS Fluent cases, varying the grid resolution and fluid viscosity to study the effects of grid size and Reynolds number.</p>
+      </section>
       <section id="results">
         <h2>Verification and comparison</h2>
         <p>The manufactured-solution tests gave convergence rates near second order for both methods. In the cavity at Reynolds number 100, Richardson extrapolation gave lower observed orders of about 1.49 for point Jacobi and 1.22 for symmetric Gauss–Seidel.</p>
